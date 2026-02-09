@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API AUTHENTICATION</title>
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="auth-buttons">
+            <form action="/noAuth" method="post">
+                <button name="noAuth" value="noAuth">No Auth</button>
+            </form>
+
+            <form action="/basicAuth" method="post">
+                <button name="basicAuth" value="basicAuth">Basic Auth</button>
+            </form>
+
+            <form action="/apiKey" method="post">
+                <button name="apiKey" value="apiKey">Api Key</button>
+            </form>
+
+            <form action="/bearerToken" method="post">
+                <button name="bearerToken" value="bearerToken">Bearer Token</button>
+            </form>
+        </div>
+        <div class="text-box">
+            <% if(locals.secrets) { %>
+                <p>
+                    <%= JSON.stringify(locals.secrets) %>
+                </p>
+                <%} else if(locals.error) { %>
+                    <p>
+                        <%= error %>
+                    </p>
+                    <%} else {%>
+                        <p>Press a button and get secrets</p>
+                        <% } %>
+        </div>
+
+    </div>
+</body>
+
+</html>
